@@ -1,0 +1,18 @@
+@font-face {
+    font-family: 'Noto Sans';
+    src: url('{{ public_path("../../../fonts/Noto_Sans/static/NotoSans-Regular.ttf")}}') format('truetype');
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: 'Noto Sans';
+    src: url('{{ public_path("../../../fonts/Noto_Sans/static/NotoSans-Bold.ttf") }}') format('truetype');
+    font-weight: bold;
+}
+@font-face {
+    font-family: 'Material Icons Outlined';
+    src: url('{{ public_path("../../../fonts/MaterialIcons-Regular.ttf") }}') format('truetype');
+}
+body {
+    font-family: 'Noto Sans', sans-serif;
+}
