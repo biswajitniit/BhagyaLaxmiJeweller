@@ -1089,7 +1089,7 @@
         $AlloyGm = parseFloat($NetWeightCalculation - $Weight).toFixed(3);
 
         $("#netweight_gm").val($NetWeightCalculation);
-       // $("#alloy_gm").val($AlloyGm);
+        $("#alloy_gm").val($AlloyGm);
     }
 
     /*
