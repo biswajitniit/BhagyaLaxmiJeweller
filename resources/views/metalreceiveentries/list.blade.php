@@ -70,12 +70,14 @@
                                                                             <i class="fa fa-pencil"></i> Edit
                                                                         </a>
                                                                     </li>
+                                                                    @if($entry->item_name == 'GOLD')
                                                                     <li><hr class="dropdown-divider"></li>
                                                                     <li>
-                                                                        <a class="dropdown-item" href="{{ route('metalreceiveentries.show', $entry->metal_receive_entries_id) }}">
-                                                                            <i class="fa fa-print"></i> Print
+                                                                        <a class="dropdown-item" href="{{ route('metalreceiveentries.print',[$entry->metal_receive_entries_id]) }}">
+                                                                        <i class="fa fa-print"></i> Print
                                                                         </a>
                                                                     </li>
+                                                                    @endif
                                                                     <li><hr class="dropdown-divider"></li>
                                                                     <li>
                                                                         <form action="{{ route('metalreceiveentries.destroy', $entry->metal_receive_entries_id) }}" method="POST">

@@ -60,6 +60,7 @@
                                     <option value="quality_check">Quality Check</option>
                                     <option value="return_gold_from_karigar">Return Gold From Karigar</option>
                                     <option value="stock_transfer">Stock Transfer</option>
+                                    <option value="rejection_recd_from_customers">Rejection Recd From Customers</option>
                                 </select>
                             </div>
 

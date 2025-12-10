@@ -101,8 +101,10 @@ class QualitycheckController extends Controller
                     'bal_qty'           => 'required|numeric',
 
                     // Arrays
-                    'gross_wt_items'      => 'required|array',
-                    'gross_wt_items.*'    => 'nullable|string',
+                    'sl_no'             => 'required|array',
+                    'sl_no.*'           => 'nullable|string',
+                    'gross_wt_items'    => 'required|array',
+                    'gross_wt_items.*'  => 'nullable|string',
                     'design_items'      => 'required|array',
                     'design_items.*'    => 'nullable|string',
                     'solder_items'      => 'nullable|array',
@@ -170,6 +172,14 @@ class QualitycheckController extends Controller
 
             // 🔹 Loop through item arrays
             foreach ($validatedData['design_items'] as $key => $val) {
+
+                // Get next sl_no for this karigar + job_no
+                $nextSlNo = Qualitycheckitem::where('karigar_id', $validatedData['karigar_id'])
+                    ->where('job_no', $validatedData['job_no'])
+                    ->max('sl_no');
+
+                $nextSlNo = $nextSlNo ? $nextSlNo + 1 : 1;
+
                 $products = Product::where('item_code', $validatedData['item_code'])->first();
 
                 if (!$products) {
@@ -185,6 +195,8 @@ class QualitycheckController extends Controller
                     'karigar_name'     => $validatedData['karigar_name'],
                     'job_no'           => $validatedData['job_no'],
                     'item_code'        => $validatedData['item_code'],
+                    //'sl_no'            => $nextSlNo,
+                    'sl_no'            => $validatedData['sl_no'][$key] ?? '',
                     'design'           => $validatedData['design'],
                     'description'      => $validatedData['description'],
                     'purity'           => $validatedData['purity'],
@@ -338,5 +350,16 @@ class QualitycheckController extends Controller
         return response()->json([
             "type"        => $customerorders->type,
         ]);
+    }
+
+    public function getNextSlno(Request $request)
+    {
+        $maxSl = Qualitycheckitem::where('karigar_id', $request->karigar_id)
+            ->where('job_no', $request->job_no)
+            ->max('sl_no');
+
+        $nextSl = $maxSl ? $maxSl + 1 : 1;
+
+        return response()->json(['next_sl_no' => $nextSl]);
     }
 }

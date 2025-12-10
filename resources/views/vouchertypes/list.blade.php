@@ -102,6 +102,8 @@
                                                     Stock Transfer
                                                     @elseif($vouchertype->voucher_type == 'finished_product_pdi_list')
                                                     Finished Product PDI List
+                                                    @elseif($vouchertype->voucher_type == 'rejection_recd_from_customers')
+                                                    Rejection Recd From Customers
                                                     @else
                                                     @endif
                                                 </td>

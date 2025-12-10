@@ -220,13 +220,14 @@
                             <hr />
 
                             <div class="row mb-1">
+                                <div class="col-md-1"><label class="form-label">SL No</label></div>
                                 <div class="col-md-1"><label class="form-label">Gross WT</label></div>
                                 <div class="col-md-1"><label class="form-label">Net WT</label></div>
                                 <div class="col-md-1"><label class="form-label">Design</label></div>
                                 <div class="col-md-1"><label class="form-label">Solder</label></div>
                                 <div class="col-md-2"><label class="form-label">Polish</label></div>
                                 <div class="col-md-2"><label class="form-label">Finish</label></div>
-                                <div class="col-md-2"><label class="form-label">Mina</label></div>
+                                <div class="col-md-1"><label class="form-label">Mina</label></div>
                                 <div class="col-md-1"><label class="form-label">Other</label></div>
                                 <div class="col-md-1"><label class="form-label">Remark</label></div>
                             </div>

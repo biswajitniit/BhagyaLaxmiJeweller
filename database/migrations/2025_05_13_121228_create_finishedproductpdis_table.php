@@ -25,6 +25,7 @@ return new class extends Migration
             $table->string('uom')->nullable();
             $table->string('size')->nullable();
             $table->string('net_wt')->nullable();
+            $table->string('gross_wt')->nullable();
             $table->string('purity')->nullable();
             $table->string('rate')->nullable();
             $table->string('a_lab')->nullable();
@@ -32,6 +33,7 @@ return new class extends Migration
             $table->string('loss')->nullable();
             $table->string('kid')->nullable();
             $table->enum('delivered_stock_out', ['Yes', 'No'])->default('No');
+            $table->enum('rejection_from_customer', ['Pending', 'Processing', 'Complete'])->default('Pending');
             $table->timestamps();
         });
     }

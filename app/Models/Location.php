@@ -34,4 +34,9 @@ class Location extends Model
     {
         return $this->hasMany(Qualitycheck::class, 'location_id');
     }
+
+    public function rejections()
+    {
+        return $this->hasMany(RejectionRecdFromCustomer::class, 'location_id', 'id');
+    }
 }

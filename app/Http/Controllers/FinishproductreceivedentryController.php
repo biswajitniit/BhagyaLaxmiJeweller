@@ -167,6 +167,7 @@ class FinishproductreceivedentryController extends Controller
             Finishproductreceivedentryitem::create([
                 'financial_year_id' => $financialYearId,
                 'fprentries_id' => $lastInsertedId,
+                'sl_no'   => $request->sl_no[$key],
                 'barcode' => $barcodegenerator,
                 'job_no' => strip_tags($request->job_no[$key]),
                 'item_code' => strip_tags($request->item_code[$key]),
@@ -677,7 +678,14 @@ class FinishproductreceivedentryController extends Controller
 
                 $html .= '<input type="hidden" name="job_no[]" value="' . $item->job_no . '">';
 
-                $html .= '<div class="col-md-1-5">
+
+                // sl_no shown before Item Code
+                $html .= '<div class="col-md-0-7 text-center">
+                    <input type="text" name="sl_no[]" id="sl_no_' . $count . '" class="form-control form-control-sm rounded-0 text-center"
+                           value="' . $item->sl_no . '" readonly>
+                  </div>';
+
+                $html .= '<div class="col-md-0-7">
                     <input type="text" name="item_code[]" id="item_code_' . $count . '" class="form-control form-control-sm rounded-0" value="' . $item->item_code . '" readonly>
                 </div>';
 
@@ -704,7 +712,7 @@ class FinishproductreceivedentryController extends Controller
                 </div>';
 
                 $html .= '<div class="col-md-0-8">
-                    <input type="text" name="gross_wt[]" id="gross_wt_' . $count . '" class="form-control form-control-sm rounded-0 text-end" value="' . $item->gross_wt_items . '" onkeyup="netwtcalculation(' . $count . '); validateRowWeight(' . $count . ');">
+                    <input type="text" name="gross_wt[]" id="gross_wt_' . $count . '" class="form-control form-control-sm rounded-0 text-end" value="' . $item->gross_wt_items . '" onchange="netwtcalculation(' . $count . '); validateRowWeight(' . $count . ');">
                 </div>';
 
                 $html .= '<div class="col-md-0-8">

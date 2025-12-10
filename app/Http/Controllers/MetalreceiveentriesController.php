@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Company;
 use App\Models\Customer;
 use App\Models\FinancialYear;
+use App\Models\Karigar;
 use App\Models\Location;
 use App\Models\Metal;
 use App\Models\Metalpurity;
@@ -515,5 +516,19 @@ class MetalreceiveentriesController extends Controller
         $html .= '</select>';
 
         return response($html);
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function print(string $id)
+    {
+
+        $metalreceiveentries = Metalreceiveentry::findOrFail($id);
+        $customer = Customer::where('id', $metalreceiveentries->customer_id)->first();
+        $metalpurities   = Metalpurity::findOrFail($metalreceiveentries->purity_id);
+        $company = Customer::where('party_type', 'Company')->first();
+        $metal = Metal::where('metal_name', 'GOLD')->where('metal_category', 'Gold')->first();
+        return view('metalreceiveentries.print', compact('metalreceiveentries', 'customer', 'metalpurities', 'company', 'metal'));
     }
 }

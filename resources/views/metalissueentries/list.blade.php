@@ -59,7 +59,7 @@
                                   </li>
                                   <li><hr class="dropdown-divider"></li>
                                   <li>
-                                    <a class="dropdown-item" href="{{ route('metalissueentries.show',[$metalissueentrie->metal_issue_entries_id]) }}">
+                                    <a class="dropdown-item" href="{{ route('metalissueentries.print',[$metalissueentrie->metal_issue_entries_id]) }}">
                                       <i class="fa fa-print"></i> Print
                                     </a>
                                   </li>

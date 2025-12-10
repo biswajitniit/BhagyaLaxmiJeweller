@@ -170,7 +170,7 @@
                                                                 type="checkbox"
                                                                 name="selectstockout[]"
                                                                 class="stockoutpdilist"
-                                                                value="{{ $qualitycheckitem->receive_qty }},{{ $qualitycheckitem->net_wt }},{{ $qualitycheckitem->purity }}"
+                                                                value="{{ $qualitycheckitem->id }},{{ $qualitycheckitem->receive_qty }},{{ $qualitycheckitem->net_wt }},{{ $qualitycheckitem->purity }}"
                                                             >
                                                         </td>
                                                         <td>

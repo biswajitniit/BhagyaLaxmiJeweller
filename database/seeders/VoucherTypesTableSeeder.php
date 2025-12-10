@@ -234,6 +234,23 @@ class VoucherTypesTableSeeder extends Seeder
                 'updated_by' => null,
                 'created_at' => '2025-10-14 09:53:23',
                 'updated_at' => '2025-10-14 09:53:23',
+            ],
+            [
+                'id' => 21,
+                'location_id' => 4,
+                'voucher_type' => 'rejection_recd_from_customers',
+                'financial_year_id' => 3,
+                'applicable_year' => '2025-26',
+                'applicable_date' => '2025-10-01',
+                'startno' => '001',
+                'prefix' => 'RRFC',
+                'suffix' => 'RRF',
+                'status' => 'Active',
+                'lastno' => '1',
+                'created_by' => 'Super Admin',
+                'updated_by' => null,
+                'created_at' => '2025-10-14 09:53:23',
+                'updated_at' => '2025-10-14 09:53:23',
             ]
         ]);
     }

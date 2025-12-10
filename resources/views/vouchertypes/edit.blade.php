@@ -62,6 +62,7 @@
                                     <option value="quality_check" @if($vouchertypes->voucher_type == 'quality_check') selected @endif>Quality Check</option>
                                     <option value="return_gold_from_karigar" @if($vouchertypes->voucher_type == 'return_gold_from_karigar') selected @endif>Return Gold From Karigar</option>
                                     <option value="stock_transfer" @if($vouchertypes->voucher_type == 'stock_transfer') selected @endif>Stock Transfer</option>
+                                    <option value="rejection_recd_from_customers" @if($vouchertypes->voucher_type == 'rejection_recd_from_customers') selected @endif>Rejection Recd From Customers</option>
                                 </select>
                             </div>
 

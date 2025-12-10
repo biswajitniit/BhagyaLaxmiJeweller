@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('location_id');
             $table->foreign('location_id')->references('id')->on('locations')->onDelete('cascade');
-            $table->enum('voucher_type', ['gold_receipt_entry', 'gold_issue_entry', 'quality_check', 'finished_goods_entry', 'return_gold_from_karigar', 'stock_transfer', 'finished_product_pdi_list'])->default('gold_receipt_entry');
+            $table->enum('voucher_type', ['gold_receipt_entry', 'gold_issue_entry', 'quality_check', 'finished_goods_entry', 'return_gold_from_karigar', 'stock_transfer', 'finished_product_pdi_list', 'rejection_recd_from_customers'])->default('gold_receipt_entry');
             $table->unsignedBigInteger('financial_year_id')->nullable();
             $table->foreign('financial_year_id')->references('id')->on('financial_years')->onDelete('set null');
             $table->string('applicable_year')->nullable();

@@ -16,12 +16,13 @@ class Finishedproductpdi extends Model
         'location_id',
         'vou_no',
         'date',
-        'jo_number',
+        'job_no',
         'item_code',
         'qty',
         'uom',
         'size',
         'net_wt',
+        'gross_wt',
         'purity',
         'rate',
         'a_lab',
@@ -29,6 +30,7 @@ class Finishedproductpdi extends Model
         'loss',
         'kid',
         'delivered_stock_out',
+        'rejection_from_customer'
     ];
 
 
